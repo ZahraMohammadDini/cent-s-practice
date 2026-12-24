@@ -1,0 +1,30 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+const memory=new Map();
+globalThis.localStorage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,String(v)),removeItem:k=>memory.delete(k)};
+const API=await import("../assets/api.js");
+const {DEMO}=await import("../assets/demo.js");
+test("local end-to-end attempt, instructor review and idempotent retry",async()=>{
+  memory.clear();
+  const catalog=await API.listTests();assert.equal(catalog.length,1);
+  const a=await API.startAttempt(DEMO.id,"Student Name","S01","");
+  assert.equal(a.test.sections[0].questions[0].correct,undefined);
+  Object.assign(a,{name:"Student Name",studentId:"S01",startedAt:new Date().toISOString(),answers:{r1:1,r2:4},flags:{r2:true},timings:{reading:{elapsedSeconds:7,expired:false}}});
+  const result=await API.submitAttempt(a);
+  assert.equal(result.score,.75);assert.equal(result.unanswered,10);assert.equal(result.sections[0].questions,undefined);
+  assert.equal(result.sections[0].categories.find(x=>x.subject==="Main idea and global comprehension").correct,1);
+  assert.equal(result.sections[0].categories.find(x=>x.subject==="Figurative language and inference").incorrect,1);
+  await API.submitAttempt(a);
+  const rows=await API.listAttempts();assert.equal(rows.length,1);assert.equal(rows[0].name,"Student Name");assert.equal(rows[0].result.sections[0].questions[1].status,"incorrect");assert.equal(rows[0].result.sections[0].questions[1].correct,0);assert.deepEqual(rows[0].flags,["r2"]);
+});
+test("publishing, replacing and archiving a private test keeps original grading snapshot",async()=>{
+  memory.clear();
+  const t=structuredClone(DEMO);t.id="test-01";t.title="Test 01";
+  await API.publishTest(t,"");assert.equal((await API.listTests()).length,2);
+  const a=await API.startAttempt(t.id,"Student","S02","");
+  t.sections[0].questions[0].correct=0;
+  await API.publishTest(t,"");assert.equal((await API.listTests()).length,2);
+  await API.archiveTest(t.id);assert.equal((await API.listTests()).length,1);
+  Object.assign(a,{name:"Student",studentId:"S02",startedAt:new Date().toISOString(),answers:{r1:1},flags:{},timings:{}});
+  assert.equal((await API.submitAttempt(a)).correct,1);
+});
