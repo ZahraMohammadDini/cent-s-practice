@@ -1,0 +1,110 @@
+{
+  "id": "practice-01",
+  "title": "CEnT-S Practice Test 01",
+  "description": "Replace the example questions with your own complete test.",
+  "sections": [
+    {
+      "id": "reading",
+      "title": "Reading comprehension",
+      "minutes": 30,
+      "questions": [
+        {
+          "id": "reading-01",
+          "topic": "Main idea",
+          "passage": "Replace with a passage.",
+          "prompt": "Replace with the question.",
+          "options": [
+            "Option A",
+            "Option B",
+            "Option C",
+            "Option D",
+            "Option E"
+          ],
+          "correct": 0,
+          "explanation": "Optional instructor-only explanation.",
+          "category": "Main idea and global comprehension"
+        }
+      ]
+    },
+    {
+      "id": "math",
+      "title": "Mathematics",
+      "minutes": 30,
+      "questions": [
+        {
+          "id": "math-01",
+          "topic": "Algebra",
+          "prompt": "Solve \\(2x+3=11\\).",
+          "options": [
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "correct": 2,
+          "category": "Algebra"
+        }
+      ]
+    },
+    {
+      "id": "reasoning",
+      "title": "Reasoning on text and data",
+      "minutes": 30,
+      "questions": [
+        {
+          "id": "reasoning-01",
+          "topic": "Data interpretation",
+          "table": {
+            "caption": "Sample data",
+            "headers": [
+              "Group",
+              "Count"
+            ],
+            "rows": [
+              [
+                "A",
+                "8"
+              ],
+              [
+                "B",
+                "12"
+              ]
+            ]
+          },
+          "prompt": "Which group has the greater count?",
+          "options": [
+            "Group A",
+            "Group B",
+            "Equal counts",
+            "Neither",
+            "Cannot determine"
+          ],
+          "correct": 1,
+          "category": "Interpretation and manipulation of data"
+        }
+      ]
+    },
+    {
+      "id": "physics",
+      "title": "Physics",
+      "minutes": 10,
+      "questions": [
+        {
+          "id": "physics-01",
+          "topic": "Mechanics",
+          "prompt": "What is the SI unit of force?",
+          "options": [
+            "Joule",
+            "Pascal",
+            "Watt",
+            "Newton",
+            "Volt"
+          ],
+          "correct": 3,
+          "category": "Physical quantities and measurement"
+        }
+      ]
+    }
+  ]
+}
